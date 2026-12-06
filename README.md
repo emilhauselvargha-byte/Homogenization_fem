@@ -18,8 +18,19 @@ $$
 
 where the correctors $\chi_j$ live on the unit cell $Y=[0,1]^2$, so the homogenized model only ever meshes a single hole. The four steps are implemented in `src/homogenization/solver.py`.
 
-1. `solve_corrector` computes $\chi_j$ from $$\nabla\cdot\big(\kappa(e_j+\nabla\chi_j)\big)=0$$ in the solid part of $Y$, with zero flux through the hole and periodicity imposed by `dolfinx_mpc`.
-2. `compute_effective_tensor` returns $$\kappa^\star_{ij}=\frac{1}{|Y|}\int_{Y_{\text{solid}}}\kappa(e_j+\nabla\chi_j)\cdot e_i\ dx$$
+1. `solve_corrector` computes $\chi_j$ from
+
+   ```math
+   \nabla\cdot\big(\kappa(e_j+\nabla\chi_j)\big)=0
+   ```
+
+   in the solid part of $Y$, with zero flux through the hole and periodicity imposed by `dolfinx_mpc`.
+2. `compute_effective_tensor` returns
+
+   ```math
+   \kappa^\star_{ij}=\frac{1}{|Y|}\int_{Y_{\text{solid}}}\kappa(e_j+\nabla\chi_j)\cdot e_i\ dx
+   ```
+
 3. `solve_macro` solves $\nabla\cdot(\kappa^\star\nabla T)=0$ on a mesh without holes.
 4. `reconstruct_fine_scale` forms $T+\varepsilon\chi\cdot\nabla T$.
 
