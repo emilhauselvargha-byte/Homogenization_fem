@@ -20,8 +20,7 @@ where the correctors $\chi_j$ live on the unit cell $Y=[0,1]^2$, so the homogeni
 
 1. `solve_corrector` computes $\chi_j$ from
 
-$$
-   \nabla\cdot\big(\kappa(e_j+\nabla\chi_j)\big)=0$$
+$$\nabla\cdot\big(\kappa(e_j+\nabla\chi_j)\big)=0$$
 
    in the solid part of $Y$, with zero flux through the hole and periodicity imposed by `dolfinx_mpc`.
 2. `compute_effective_tensor` returns
